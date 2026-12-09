@@ -22,7 +22,9 @@ STARTER_FILES = {"solution.py", "solution_expected.py",
                  "solution.cpp", "solution_expected.cpp"}
 
 # Results of problems marked "any_order" in metadata.json are compared
-# ignoring the order of the returned list. The runners read this variable.
+# ignoring the order of the returned list. Only the order of the top-level
+# list is ignored; nested lists (for problems like Subsets) are out of scope
+# for now. The runners read this variable.
 ANY_ORDER_ENV = "OPENLEETCODE_ANY_ORDER"
 
 def isAnyOrder(problem_dir):
