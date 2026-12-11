@@ -1,4 +1,5 @@
 {
     "number": 1,
-    "difficulty": "Easy"
+    "difficulty": "Easy",
+    "any_order": true
 }

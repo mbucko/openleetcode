@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -161,7 +162,16 @@ bool ProblemTest::runTest(
 
             expected = std::move(parse<Binder::return_type>(expected_str));
             ret = std::move(Binder::solve(solution, std::move(lines)));
-            success = Comparator::compare(ret, expected, true);
+            // Problems that accept "the answer in any order" set this variable.
+            // It is read once per run.
+            static const bool order = [] {
+                const char* any_order = std::getenv("OPENLEETCODE_ANY_ORDER");
+                return !(any_order && std::string(any_order) == "1");
+            }();
+            // An unordered compare sorts its arguments, so compare copies and
+            // keep the solution's own output for the report.
+            auto ret_cmp = ret, expected_cmp = expected;
+            success = Comparator::compare(ret_cmp, expected_cmp, order);
             if (!success) {
                 test["reason"] =
                     "Mismatch between expected and actual output.";

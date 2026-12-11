@@ -106,7 +106,13 @@ def values_match(actual, expected):
 
 
 def compare_values(actual, expected):
-    return values_match(serialize_value(actual), serialize_value(expected))
+    actual, expected = serialize_value(actual), serialize_value(expected)
+    # Problems that accept "the answer in any order" set this variable.
+    if (os.environ.get("OPENLEETCODE_ANY_ORDER") == "1"
+            and isinstance(actual, list) and isinstance(expected, list)):
+        actual = sorted(actual, key=json.dumps)
+        expected = sorted(expected, key=json.dumps)
+    return values_match(actual, expected)
 
 
 def get_testcase_name(filename):

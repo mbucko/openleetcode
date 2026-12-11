@@ -21,6 +21,19 @@ SUPPORTED_LANGUAGES = ["cpp", "python"]
 STARTER_FILES = {"solution.py", "solution_expected.py",
                  "solution.cpp", "solution_expected.cpp"}
 
+# Results of problems marked "any_order" in metadata.json are compared
+# ignoring the order of the returned list. Only the order of the top-level
+# list is ignored; nested lists (for problems like Subsets) are out of scope
+# for now. The runners read this variable.
+ANY_ORDER_ENV = "OPENLEETCODE_ANY_ORDER"
+
+def isAnyOrder(problem_dir):
+    metadata_file = os.path.join(problem_dir, "metadata.json")
+    if not os.path.isfile(metadata_file):
+        return False
+    with open(metadata_file, "r") as f:
+        return bool(json.load(f).get("any_order", False))
+
 # The problem's LeetCode number from its metadata.json.
 def problemNumber(problems_dir, problem):
     metadata_file = os.path.join(problems_dir, problem, "metadata.json")
@@ -322,6 +335,10 @@ def main():
     else:
         print(logger.red(f"Unsupported language: {args.language}"))
         sys.exit(1)
+
+    if isAnyOrder(problem_dir):
+        exec_env = dict(exec_env if exec_env is not None else os.environ)
+        exec_env[ANY_ORDER_ENV] = "1"
 
     if not os.path.isdir(testcases_dir):
         print(logger.red(f"The test directory {testcases_dir} does not exist. "
