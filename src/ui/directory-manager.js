@@ -89,6 +89,7 @@ function populateProblems(problemsDir) {
             number: metadata.number,
             title: readTitle(path.join(problemDir, 'description.md')),
             difficulty: metadata.difficulty,
+            tags: metadata.tags,
         });
     });
     return problems.sort((a, b) => a.number - b.number);

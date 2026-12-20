@@ -585,13 +585,13 @@ code {
     border-color: var(--accent);
 }
 
-#difficulty-filters, #status-filters {
+#difficulty-filters, #status-filters,  #tag-filters {
     display: flex;
     gap: 6px;
     margin: 0 10px 8px;
 }
 
-.difficulty-filter.active, .status-filter.active {
+.difficulty-filter.active, .status-filter.active, .tag-filter.active {
     border-color: var(--accent);
 }
 

@@ -555,6 +555,7 @@ function recordAccepted(problemName, language, code) {
 var pickerProblems = [];
 var difficultyFilter = 'All';
 var statusFilter = 'All';
+var tagFilter = 'All';
 var highlightedIndex = 0;
 
 function problemLabel(problem) {
@@ -570,6 +571,8 @@ function getFilteredProblems() {
             problem.difficulty === difficultyFilter) &&
         (statusFilter === 'All' ||
             (statusFilter === 'Solved') === solved.has(problem.name)) &&
+        (tagFilter === 'All' ||
+            problem.tags?.includes(tagFilter)) &&
         problemLabel(problem).toLowerCase().includes(query));
 }
 
@@ -728,6 +731,9 @@ function initializeProblemPicker(allProblems) {
     });
     initializeFilter('.status-filter', button => {
         statusFilter = button.dataset.status;
+    });
+    initializeFilter('.tag-filter', button => {
+        tagFilter = button.dataset.tag;
     });
 
     addShortcut('p', () => {
