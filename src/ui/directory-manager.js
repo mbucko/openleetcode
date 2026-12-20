@@ -94,7 +94,6 @@ function populateProblems(problemsDir) {
             number: metadata.number,
             title: readTitle(path.join(problemDir, 'description.md')),
             difficulty: metadata.difficulty,
-            // A problem without tags belongs to no list, not to every list.
             tags: metadata.tags ?? [],
         });
     });
