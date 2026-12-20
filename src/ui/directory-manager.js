@@ -74,11 +74,16 @@ function readMetadata(metadataFile) {
         !DIFFICULTIES.includes(metadata.difficulty)) {
         throw new Error(`Invalid metadata in ${metadataFile}`);
     }
+    if (metadata.tags !== undefined &&
+        !(Array.isArray(metadata.tags) &&
+          metadata.tags.every(tag => typeof tag === 'string'))) {
+        throw new Error(`Invalid metadata in ${metadataFile}`);
+    }
     return metadata;
 }
 
 // Returns the problems sorted by number, each as
-// { name, number, title, difficulty }.
+// { name, number, title, difficulty, tags }.
 function populateProblems(problemsDir) {
     var problems = [];
     fs.readdirSync(problemsDir).forEach(problemName => {
@@ -89,6 +94,7 @@ function populateProblems(problemsDir) {
             number: metadata.number,
             title: readTitle(path.join(problemDir, 'description.md')),
             difficulty: metadata.difficulty,
+            tags: metadata.tags ?? [],
         });
     });
     return problems.sort((a, b) => a.number - b.number);

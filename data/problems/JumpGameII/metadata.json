@@ -1,4 +1,5 @@
 {
     "number": 45,
-    "difficulty": "Medium"
+    "difficulty": "Medium",
+    "tags": ["OpenNeetCode150"]
 }
