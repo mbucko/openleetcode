@@ -1,4 +1,5 @@
 {
     "number": 42,
-    "difficulty": "Hard"
+    "difficulty": "Hard",
+    "tags": []
 }

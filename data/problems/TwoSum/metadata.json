@@ -1,5 +1,6 @@
 {
     "number": 1,
     "difficulty": "Easy",
-    "any_order": true
+    "any_order": true,
+    "tags": ["Blind75"]
 }
